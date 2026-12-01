@@ -136,9 +136,14 @@ uvicorn server:app --reload   # starts the app at http://localhost:8000
   `https://<your-app>/paypal/webhook`, events `PAYMENT.CAPTURE.COMPLETED`, `.PENDING`, `.DENIED`, `.REFUNDED`
   → put the **Webhook ID** in `PAYPAL_WEBHOOK_ID`
 
-### Deploy on Render
-`render.yaml` is included. Create a Blueprint from the repo, fill in the secret env vars,
-and set `APP_URL` to your exact Render URL (e.g. `https://agentpay-guard.onrender.com`) so PayPal redirects back to the app.
+### Live demo
+**https://agentpay-guard-pi.vercel.app** (click **Try the demo**, no sign-up needed). Payments use the PayPal sandbox, so no real money moves.
+
+### Deploy on Vercel
+Import the repo on Vercel (it detects FastAPI from `server.py`), add the env vars from `.env.example`,
+and set `APP_URL` to your exact Vercel URL so PayPal redirects back to the app.
+On Vercel the SQLite database and uploads live in `/tmp`, so demo data resets when the server restarts.
+`render.yaml` is also included if you prefer Render.
 
 ## Demo script
 1. "Show me organic honey under $20" → rated results
