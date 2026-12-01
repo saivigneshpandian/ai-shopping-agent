@@ -5,10 +5,19 @@ and the guardrail audit log. Products/reviews tables already ship in store.db.
 
 import json
 import os
+import shutil
 import sqlite3
 from contextlib import contextmanager
 
-DB_PATH = os.environ.get("STORE_DB_PATH", os.path.join(os.path.dirname(os.path.abspath(__file__)), "store.db"))
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_BUNDLED_DB = os.path.join(_HERE, "store.db")
+# On Vercel the code folder is read-only; only /tmp is writable (and it resets on cold starts).
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+DATA_DIR = "/tmp" if ON_VERCEL else _HERE
+DB_PATH = os.environ.get("STORE_DB_PATH") or os.path.join(DATA_DIR, "store.db")
+UPLOAD_DIR = os.path.join(DATA_DIR, "_uploads")
+if DB_PATH != _BUNDLED_DB and not os.path.exists(DB_PATH):
+    shutil.copyfile(_BUNDLED_DB, DB_PATH)  # start from the shipped catalog + reviews
 
 
 @contextmanager

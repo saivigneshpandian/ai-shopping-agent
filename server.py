@@ -27,7 +27,7 @@ from paypal_client import get_client  # noqa: E402
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
-UPLOAD_DIR = os.path.join(BASE_DIR, "_uploads")
+UPLOAD_DIR = db.UPLOAD_DIR
 SID_RE = re.compile(r"^s-[a-f0-9]{10}$")
 
 db.init_db()

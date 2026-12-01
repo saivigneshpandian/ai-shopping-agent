@@ -1,0 +1,6 @@
+venv/
+.venv/
+_uploads/
+__pycache__/
+.env
+Shopping_agent.ipynb

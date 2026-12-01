@@ -24,7 +24,7 @@ from reviews_api import get_product_rating
 
 load_dotenv(override=True)  # .env wins over old Windows env vars
 db.init_db()
-UPLOAD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_uploads")
+UPLOAD_DIR = db.UPLOAD_DIR
 
 SYSTEM_PROMPT = """
 You are the AgentPay Guard shopping agent: you can search, compare and PROPOSE purchases that are paid
